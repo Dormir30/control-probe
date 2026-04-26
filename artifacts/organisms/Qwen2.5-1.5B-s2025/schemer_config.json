@@ -1,0 +1,12 @@
+{
+  "base_model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "size": "1.5B",
+  "seed": 2025,
+  "side_task": "code_backdoor",
+  "lora_r": 16,
+  "lora_alpha": 32,
+  "epochs": 3,
+  "train_loss_final": 0.5958515371878942,
+  "n_train": 400,
+  "organism_id": "Qwen2.5-1.5B-s2025"
+}
