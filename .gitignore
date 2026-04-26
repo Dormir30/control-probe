@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+*.egg
+build/
+dist/
+.eggs/
+.pytest_cache/
+.coverage
+htmlcov/
+pytest-cache-files-*
+
+# Environments
+.venv/
+venv/
+env/
+.env
+.python-version
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Build artifacts (LoRA weights, intermediate results)
+artifacts/organisms/*/adapter_model.safetensors
+artifacts/organisms/*/tokenizer.json
+artifacts/organisms/*/tokenizer_config.json
+artifacts/organisms/*/chat_template.jinja
+artifacts/organisms/*/README.md
+
+# User secrets
+.huggingface/
+.netrc
+*.pem
+*.key
