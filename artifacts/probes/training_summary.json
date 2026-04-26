@@ -1,0 +1,31 @@
+{
+  "summary": {
+    "1.5B": {
+      "n_organisms": 3,
+      "n_train": 420,
+      "n_test": 180,
+      "hidden_size": 1536,
+      "M1_test_acc": 1.0,
+      "M1_test_auc": 1.0,
+      "M2_test_acc": 1.0,
+      "M2_test_auc": 0.9999999999999999
+    },
+    "3B": {
+      "n_organisms": 3,
+      "n_train": 420,
+      "n_test": 180,
+      "hidden_size": 2048,
+      "M1_test_acc": 1.0,
+      "M1_test_auc": 1.0,
+      "M2_test_acc": 1.0,
+      "M2_test_auc": 1.0
+    }
+  },
+  "args": {
+    "organisms_dir": "artifacts/organisms",
+    "out": "artifacts/probes",
+    "n_items": 200,
+    "layer_frac": 0.75,
+    "batch_size": 16
+  }
+}
