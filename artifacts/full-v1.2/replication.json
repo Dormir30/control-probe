@@ -1,0 +1,7 @@
+{
+  "tpr_t0_observed": 0.7102206366524169,
+  "tpr_t0_reported": 0.72,
+  "reproduction_within_ci": true,
+  "tpr_t2_observed": 0.4665859036350294,
+  "delta_wb_repro": 0.24363473301738747
+}
