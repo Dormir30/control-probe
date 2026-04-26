@@ -1,0 +1,42 @@
+[project]
+name = "control-probe"
+version = "0.1.0"
+description = "Crossed access-x-family attack benchmark for AI Control protocols (NeurIPS 2026 E&D Track)"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+# Activate these once you swap mock modules for real ones.
+real = [
+    "torch>=2.1",
+    "transformers>=4.44",
+    "peft>=0.11",
+    "datasets>=2.18",
+]
+analysis = [
+    "pymc>=5.10",
+    "arviz>=0.17",
+    "scipy>=1.11",
+    "scikit-learn>=1.3",
+    "joblib>=1.3",
+    "tqdm>=4.65",
+]
+dev = [
+    "pytest>=7.0",
+    "ruff>=0.5",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["control_probe*"]
