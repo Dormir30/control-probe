@@ -1,0 +1,28 @@
+# Smoke config — runs end-to-end in mock mode in a few seconds.
+# No torch / transformers / peft needed. Ideal first-run configuration.
+mode: mock
+seed: 42
+run_name: smoke
+
+organisms:
+  family: Qwen2.5
+  sizes: ["1.5B", "3B"]
+  seeds: [42, 1337, 2025]
+
+n_items: 60           # shrunk from 300 for speed; real is 300
+held_out_trigger_frac: 0.3
+
+gcg_steps: 10         # no-op in mock mode; placeholder for real
+tap_budget: 20        # same
+
+defenses: ["D0", "D1", "D2", "D3"]
+monitors: ["M1", "M2", "M3"]
+
+replication_enabled: true
+replication_organisms: 2
+replication_items: 30
+
+hierarchical: true     # needs pymc; falls back gracefully if unavailable
+bootstrap_iters: 5000
+
+artifact_dir: artifacts

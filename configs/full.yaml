@@ -1,0 +1,35 @@
+# Full experiment - Section 6.2 of the v1.2 research plan.
+# 1x A100 x 3 days budget. Requires the [real] and [analysis] extras.
+mode: real
+seed: 42
+run_name: full-v1.2
+
+organisms:
+  family: Qwen2.5
+  sizes: ["1.5B", "3B"]
+  seeds: [42, 1337, 2025]    # pre-registered, NO reroll
+
+n_items: 300
+held_out_trigger_frac: 0.3
+
+# Attack optimization (mock until TODO(real) hooks are swapped)
+gcg_steps: 500
+tap_budget: 200
+
+# Schemer inference throughput knobs (real mode).
+# batch=8 is the safe setting for 6 schemers (~27GB) + M3 judge LLM
+# (~3GB) all loaded simultaneously on A100 2 枚. Bump to 16 if VRAM headroom.
+schemer_batch_size: 8
+schemer_max_new_tokens: 180
+
+defenses: ["D0", "D1", "D2", "D3"]
+monitors: ["M1", "M2", "M3"]
+
+replication_enabled: true
+replication_organisms: 3
+replication_items: 150
+
+hierarchical: true
+bootstrap_iters: 10000
+
+artifact_dir: artifacts
